@@ -1,6 +1,6 @@
 import numpy as np
 import dask.array as da
-from dask.distributed import Client
+import dask
 
 from gam.spearman_distance import (pairwise_spearman_distance_matrix,
                                    spearman_squared_distance,
@@ -62,7 +62,7 @@ def test_dask_pairwise_distance_matrix():
 
     rankings = np.array([r1, r2, r3])
 
-    with Client(dashboard_address=':0', n_workers=1) as client:
+    with dask.config.set(scheduler="synchronous"):
       # Testing dask
       D = pairwise_spearman_distance_matrix(da.from_array(rankings))
 

@@ -1,6 +1,6 @@
 from gam.kendall_tau_distance import pairwise_distance_matrix
 from sklearn.metrics import pairwise_distances
-from dask.distributed import Client
+import dask
 from gam.kendall_tau_distance import (ktau_weighted_distance,
                                       mergeSortDistance,
                                       pairwise_distance_matrix)
@@ -39,7 +39,7 @@ def test_pairwise_distance_matrix():
 
 
 def test_dask_pairwise_distance_matrix():
-  with Client(dashboard_address=':0', n_workers=1) as client:
+  with dask.config.set(scheduler="synchronous"):
     r1 = [0.05, 0.2, 0.7, 0.05]
     r2 = [0.23, 0.24, 0.26, 0.27]
     r3 = [0.22, 0.24, 0.26, 0.28]

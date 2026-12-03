@@ -28,14 +28,11 @@ DESCRIPTION = "Global Explanations for Deep Neural Networks"
 
 extras_require = {
     "complete": [
-        "dask[complete] >= 2021.10.0",
+        "dask[array,dataframe] >= 2021.10.0",
         "dask-distance >= 0.2.0",
-        "dask-ml >= 2024.4.4",
         "plotly-express >= 0.4.1",
         "nbformat >= 5.10.4",
-        # Security floors for packages pulled in by dask[complete]
-        "tornado >= 6.6",
-        "pillow >= 13.0.0",
+        # Security floor for pyarrow, pulled in by dask[dataframe]
         "pyarrow >= 26.0.0",
     ]
 }
@@ -56,6 +53,7 @@ setup(
         "pandas >= 1.1.3",
         "scikit-learn >= 1.5.0",
         "numpy >= 1.22",
+        "numba >= 0.57.0",
         "kaleido >= 1.0.0",
         "joblib >= 1.2.0",
     ],
