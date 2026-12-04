@@ -8,7 +8,7 @@ TOOD:
 """
 from sklearn.metrics import pairwise_distances as sklearn_pairwise_distances
 import numpy as np
-from dask_ml.metrics.pairwise import pairwise_distances as dask_pairwise_distances
+from gam.dask_pairwise import dask_pairwise_distances
 import dask.array as da
 
 def ktau_weighted_distance(r_1, r_2):

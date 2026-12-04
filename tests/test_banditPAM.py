@@ -3,7 +3,7 @@ import time
 
 import numpy as np
 import pandas as pd
-from dask.distributed import Client
+import dask
 
 from gam.clustering import KMedoids
 from gam.spearman_distance import spearman_squared_distance
@@ -43,7 +43,7 @@ def test_banditPAM():
 def test_banditPAM_dask():
     # Start the local cluster with explicit resource limits and random ports
     # to prevent port-in-use errors.
-    with Client(n_workers=2, threads_per_worker=1, dashboard_address=':0') as client:
+    with dask.config.set(scheduler="synchronous"):
         
         # reduced repartitioning for small test data to avoid Dask KeyErrors
         ddf = dd.read_csv("tests/banditPAM_data.csv", dtype={'ARTICLE_ID': 'object'})

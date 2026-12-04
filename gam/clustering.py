@@ -20,9 +20,9 @@ from scipy.spatial.distance import cdist
 from itertools import product
 
 try:
-    from dask_ml.metrics.pairwise import pairwise_distances as dask_pairwise_distances
     import dask.array as da
     import dask_distance
+    from gam.dask_pairwise import dask_pairwise_distances
 except:
     dask_arr = False
 else:
@@ -195,7 +195,7 @@ def _get_cost(X, centers_id, dist_func):
     # compute distance matrix
     if isinstance(X, da.Array):
         d = dask_pairwise_distances(
-            X, np.asarray(X[centers_id, :]), metric=dist_func, n_jobs=-1
+            X, np.asarray(X[centers_id, :]), metric=dist_func
         )
         dist_mat = d.compute()
     else:

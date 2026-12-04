@@ -15,7 +15,7 @@ from gam import gam
 import dask.array as da
 import dask.dataframe as dd
 
-from dask.distributed import Client
+import dask
 
 def test_read_df_or_list():
     # preprocessing
@@ -26,7 +26,7 @@ def test_read_df_or_list():
     att_arr = np.asarray(df.values.tolist())
     feat_labels_arr = np.asarray(df.columns.tolist())
 
-    with Client(dashboard_address=':0', n_workers=1) as client:
+    with dask.config.set(scheduler="synchronous"):
             ddf = dd.read_csv("tests/test_attributes.csv")
             ddf = ddf.repartition(npartitions=1) 
     
@@ -195,7 +195,7 @@ def test_plotting_2attributes():
 
 def test_dask_vs_numpy():
     # Need for dask cleanup
-    with Client(dashboard_address=':0', n_workers=1) as client:
+    with dask.config.set(scheduler="synchronous"):
         ddf = dd.read_csv("tests/test_attributes.csv")
         ddf = ddf.repartition(npartitions=1)
         g_ddf = gam.GAM(attributions=ddf)
